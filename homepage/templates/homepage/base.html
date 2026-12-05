@@ -1,0 +1,21 @@
+{% load static %}<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ site.person.name }}{% endblock %}</title>
+    <meta name="description" content="{{ site.person.description }}">
+    <link rel="icon" type="image/svg+xml" href="{% static 'homepage/favicon.svg' %}">
+    <link rel="stylesheet" href="{% static 'homepage/site.css' %}">
+    <script src="{% static 'homepage/site.js' %}" defer></script>
+  </head>
+  <body>
+    <main id="main">
+{% block content %}{% endblock %}
+    </main>
+    <footer class="site" id="footer">
+      <span>© {% now "Y" %} {{ site.person.name }}</span>
+      <a href="{{ site.person.github_url }}">github</a>
+    </footer>
+  </body>
+</html>

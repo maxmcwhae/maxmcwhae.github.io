@@ -1,0 +1,21 @@
+      <section id="{{ section.id }}" aria-labelledby="{{ section.id }}-title">
+        <h2 id="{{ section.id }}-title">{{ section.title }}</h2>
+        <table class="cols-{{ section.columns|length }}" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+{% for column in section.columns %}              <th scope="col" role="columnheader">{{ column }}</th>
+{% endfor %}            </tr>
+          </thead>
+          <tbody role="rowgroup">
+{% for row in section.rows %}            <tr role="row">
+{% for cell in row.cells %}              <td role="cell">{{ cell }}{% if forloop.first and row.badge %} <span class="badge">{{ row.badge }}</span>{% endif %}</td>
+{% endfor %}{% if row.details %}              <td role="cell">
+                <details>
+                  <summary>{{ row.details.summary }}</summary>
+{% for paragraph in row.details.paragraphs %}                  <p>{{ paragraph }}</p>
+{% endfor %}                </details>
+              </td>
+{% endif %}            </tr>
+{% endfor %}          </tbody>
+        </table>
+      </section>

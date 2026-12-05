@@ -109,7 +109,7 @@ plan (the user waived the plan-review pause).
   intro, ask, contact and proof links. Gate fast → `ALL GREEN`. Commit.
 
 ### F3 — page
-- [ ] Red, `tests/test_home.py`: `test_home_ok` · `test_header` (`#name`, exact `#intro`,
+- [x] Red, `tests/test_home.py`: `test_home_ok` · `test_header` (`#name`, exact `#intro`,
   `#ask` sentence, `#contact` href = LinkedIn, `#expand-all` has `hidden`) ·
   `test_section_order` · `test_tables_have_roles_and_column_counts` · `test_details_counts`
   (3 in key-terms, 3 in pedigree; ARENA badge "In progress") · `test_proof_links` (the 9
@@ -117,7 +117,7 @@ plan (the user waived the plan-review pause).
   `test_forum_is_sydney` · `test_approved_text_present` (normalised and unescaped) ·
   `test_no_invalid_marker` (home + 404) · `test_no_htmx` (no ` hx-` attribute, no
   `htmx` script) · `test_404_styled` (status 404, hashed CSS link, "Back home" → `/`).
-- [ ] Green: views, urls, templates, `site.css`, `site.js`, favicon. Gate fast → `ALL GREEN`. Commit.
+- [x] Green: views, urls, templates, `site.css`, `site.js`, favicon. Gate fast → `ALL GREEN`. Commit.
 
 ### F4–F5 — browser behaviour and layout (`tests/test_browser.py`, marker `browser`)
 - [ ] Red: `test_no_console_errors` (desktop + phone) · `test_expand_all_opens_and_closes`
