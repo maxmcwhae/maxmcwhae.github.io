@@ -140,7 +140,7 @@ reordered.
   then F5.
 
 ### F6 — proof links
-- [ ] Covered by F3's `test_proof_links` / `test_github_link_and_no_mcawezome`. Run the
+- [x] Covered by F3's `test_proof_links` / `test_github_link_and_no_mcawezome`. Run the
   F6 steps from `features.json` against a fresh `_site`. Commit only if a fix was needed.
 
 ### F7 — freeze and deploy
@@ -155,9 +155,10 @@ reordered.
   order above). Commit.
 
 ### F8 — retire Astro
-- [ ] `git rm -r site`; README rewritten for the Django workflow (`manage.py freeze`).
-  Gate full → `ALL GREEN`. Commit. Then the evaluator pass, the done-review
-  (`ta-review`), final Pulse and `ta-pulse preflight`.
+- [x] `git rm -r site`; README rewritten for the Django workflow (`manage.py freeze`).
+  Gate full → `ALL GREEN`. Commit.
+- [ ] Then the evaluator pass, the done-review (`ta-review`), final Pulse and
+  `ta-pulse preflight`.
 
 Note: F1 and F2 tests (settings, inline, content) are written before their code. F3's
 template tests need the content model, so F3 starts after F2 is green.
