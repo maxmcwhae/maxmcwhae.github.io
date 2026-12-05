@@ -2,12 +2,14 @@
 
 import re
 import urllib.request
+from pathlib import Path
 
 import pytest
 from playwright.sync_api import expect
 
 pytestmark = pytest.mark.browser
 
+ARTIFACTS = Path(__file__).resolve().parent.parent / "artifacts"
 DESKTOP = {"width": 1100, "height": 900}
 PHONE = {"width": 390, "height": 844}
 
@@ -31,6 +33,23 @@ def open_page(site_url, browser):
     yield _open
     for context in contexts:
         context.close()
+
+
+def first_row_cells(page):
+    """For each table: its class and the boxes of its first body row's cells."""
+    return page.evaluate(
+        """() => Array.from(document.querySelectorAll('main table')).map(t => ({
+            cls: t.className,
+            cells: Array.from(t.querySelector('tbody tr').children).map(td => {
+                const r = td.getBoundingClientRect();
+                return {x: r.left, top: r.top, bottom: r.bottom};
+            }),
+        }))"""
+    )
+
+
+def horizontal_overflow(page):
+    return page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
 
 
 @pytest.mark.parametrize("viewport", [DESKTOP, PHONE], ids=["desktop", "phone"])
@@ -72,6 +91,42 @@ def test_expand_all_hidden_nojs(open_page):
     first = page.locator("main details").first
     first.locator("summary").click()
     expect(first).to_have_attribute("open", "")
+
+
+def test_phone_layout_stacks_rows(open_page):
+    page, _ = open_page(PHONE)
+    assert horizontal_overflow(page) <= 0
+    for table in first_row_cells(page):
+        cells = table["cells"]
+        for above, below in zip(cells, cells[1:], strict=False):
+            assert below["top"] >= above["bottom"] - 1, table["cls"]
+    page.locator("#expand-all").click()
+    expect(page.locator("main details[open]")).to_have_count(6)
+    assert horizontal_overflow(page) <= 0
+
+
+def test_desktop_keeps_rows_and_aligns(open_page):
+    page, _ = open_page(DESKTOP)
+    tables = first_row_cells(page)
+    for table in tables:
+        tops = [cell["top"] for cell in table["cells"]]
+        assert max(tops) - min(tops) < 1, table["cls"]
+    second_column_x = [t["cells"][1]["x"] for t in tables if t["cls"] == "cols-2"]
+    assert len(second_column_x) == 9
+    assert max(second_column_x) - min(second_column_x) < 1, second_column_x
+    assert horizontal_overflow(page) <= 0
+
+
+def test_desktop_and_phone_screenshots(open_page):
+    ARTIFACTS.mkdir(exist_ok=True)
+    for name, viewport in [("desktop", DESKTOP), ("phone", PHONE)]:
+        page, _ = open_page(viewport)
+        page.screenshot(path=ARTIFACTS / f"{name}-collapsed.png", full_page=True)
+        page.locator("#expand-all").click()
+        expect(page.locator("main details[open]")).to_have_count(6)
+        page.screenshot(path=ARTIFACTS / f"{name}-expanded.png", full_page=True)
+    for shot in ["desktop-collapsed", "desktop-expanded", "phone-collapsed", "phone-expanded"]:
+        assert (ARTIFACTS / f"{shot}.png").stat().st_size > 10_000, shot
 
 
 def test_hashed_asset_served(site_url, frozen_site):
