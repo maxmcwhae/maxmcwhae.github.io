@@ -1,0 +1,158 @@
+# Every word on maxmcwhae.com, in page order. Rendered by homepage/content.py.
+# Inline markup: [label](https://…) · **bold** · "\n" for a line break. Nothing else.
+# Each row's cells (plus one if it has details) must equal its section's columns.
+
+[person]
+name = "Max McWhae"
+intro = "AI safety community builder and mathematics student in Perth, Western Australia."
+description = "AI safety community builder and mathematics student in Perth, Western Australia."
+ask = "Open to collaboration, workshop facilitation, meetup speakers, and connecting with the Australian AI safety community."
+contact_text = "Get in touch on LinkedIn"
+contact_url = "https://www.linkedin.com/in/max-mcwhae-1bb983102"
+github_url = "https://github.com/maxmcwhae"
+
+[[sections]]
+id = "me"
+title = "Me"
+columns = ["Field", "Detail"]
+rows = [
+  { cells = ["Age", "33"] },
+  { cells = ["Gender", "Male (he/him)"] },
+  { cells = ["Role", "Community Builder & Student"] },
+  { cells = ["University", "University of Western Australia (UWA)"] },
+]
+
+[[sections]]
+id = "community-builder"
+title = "Community Builder"
+columns = ["Role", "Organisation"]
+rows = [
+  { cells = ["Founder", "AI Safety UWA"] },
+  { cells = ["Mentee", "[Kairos Pathfinder](https://pathfinder.kairos-project.org/)"] },
+  { cells = ["Executive team member", "Effective Altruism UWA"] },
+  { cells = ["Founder and organiser (2026–)", "Perth AI Safety Meetup"] },
+  { cells = ["Organiser (2025–)", "Perth Astral Codex Ten Meetup"] },
+]
+
+[[sections]]
+id = "pedigree"
+title = "Pedigree"
+columns = ["Program", "Details"]
+
+[[sections.rows]]
+cells = ["[Kairos Pathfinder](https://pathfinder.kairos-project.org/)"]
+[sections.rows.details]
+summary = "Details"
+paragraphs = [
+  "Pathfinder is a selective fellowship for students organizing technical AI safety university groups around the world.",
+]
+
+[[sections.rows]]
+cells = ["BlueDot Impact"]
+[sections.rows.details]
+summary = "Details"
+paragraphs = [
+  "**[Technical AI Safety](https://bluedot.org/courses/technical-ai-safety)** · BlueDot Impact\nAn intensive, expert-led course on making AI aligned and controllable. It covered RLHF, interpretability, evals and red-teaming, AI control, and scalable oversight.",
+  "**[Technical AI Safety Project Sprint](https://bluedot.org/courses/technical-ai-safety-project)** · BlueDot Impact\nA mentored 5-week sprint where I shipped an original safety research project: [github.com/maxmcwhae](https://github.com/maxmcwhae).",
+]
+
+[[sections.rows]]
+cells = ["[ARENA Curriculum](https://www.arena.education/)"]
+badge = "In progress"
+[sections.rows.details]
+summary = "Details"
+paragraphs = [
+  "**ARENA** · Alignment Research Engineer Accelerator\nA hands-on ML engineering curriculum for AI safety. I built and trained transformers from scratch, did mechanistic interpretability, applied RLHF, built LLM benchmarks and agent evals, and explored alignment science topics like emergent misalignment.",
+]
+
+[[sections]]
+id = "conferences"
+title = "Conferences Attended"
+columns = ["Year", "Event"]
+rows = [
+  { cells = ["2026", "[NeurIPS](https://neurips.cc/Conferences/2026), Sydney"] },
+  { cells = ["2026", "[AI Safety Forum](https://mathematical-research-institute.sydney.edu.au/event/ai-safety-forum-2026/), Sydney"] },
+  { cells = ["2023–2026", "[EAGx Australasia](https://www.effectivealtruism.org/ea-global/events/eagxaustralasia-2026), every year"] },
+  { cells = ["2025", "[AJCAI](https://easychair.org/cfp/AJCAI2025), Canberra"] },
+  { cells = ["2024, 2025", "[AI Safety Unconference](https://aisum25.pages.dev/)"] },
+]
+
+[[sections]]
+id = "student"
+title = "Student"
+columns = ["Subject", "Detail"]
+rows = [
+  { cells = ["Mathematics", "UWA"] },
+  { cells = ["ARENA Curriculum", "Python, AI, AI Safety"] },
+  { cells = ["Chinese Mandarin", "Language"] },
+]
+
+[[sections]]
+id = "technical-skills"
+title = "Technical Skills"
+columns = ["Area", "Detail"]
+rows = [
+  { cells = ["Software", "I write software in Parseltongue (Python), train it with machine learning, and tell it what to do in English through LLMs and agents."] },
+  { cells = ["Code", "[github.com/maxmcwhae](https://github.com/maxmcwhae)"] },
+]
+
+[[sections]]
+id = "education"
+title = "Education"
+columns = ["Years", "Qualification", "Institution"]
+rows = [
+  { cells = ["2026–", "Bachelor of Mathematics (in progress)", "UWA"] },
+  { cells = ["2025", "Diploma of IT (Advanced Programming — Python, AI & Data Analysis)", "North Metropolitan TAFE"] },
+  { cells = ["2022", "Certificate IV in IT (Advanced Programming)", "North Metropolitan TAFE"] },
+  { cells = ["2012–2016", "BEng Mining Engineering", "Curtin University"] },
+]
+
+[[sections]]
+id = "experience"
+title = "Experience"
+columns = ["Years", "Role"]
+rows = [
+  { cells = ["2018–2024", "Warehousing, logistics and retail roles"] },
+  { cells = ["2011–2020", "High school mathematics tutor"] },
+]
+
+[[sections]]
+id = "links"
+title = "Links"
+columns = ["Site", "Link"]
+rows = [
+  { cells = ["LinkedIn", "[linkedin.com/in/max-mcwhae-1bb983102](https://www.linkedin.com/in/max-mcwhae-1bb983102)"] },
+  { cells = ["GitHub", "[github.com/maxmcwhae](https://github.com/maxmcwhae)"] },
+  { cells = ["Perth AI Safety Meetup", "[meetup.com/perth-ai-safety-meetup](https://www.meetup.com/perth-ai-safety-meetup/)"] },
+  { cells = ["Perth ACX Meetup", "[meetup.com/perth-astral-codex-ten-meetup](https://www.meetup.com/perth-astral-codex-ten-meetup/)"] },
+  { cells = ["Website", "[maxmcwhae.com](https://maxmcwhae.com/)"] },
+]
+
+[[sections]]
+id = "key-terms"
+title = "Key Terms"
+columns = ["Term", "Definition"]
+
+[[sections.rows]]
+cells = ["AI Alignment"]
+[sections.rows.details]
+summary = "Definition"
+paragraphs = [
+  "AI alignment means getting AI systems to pursue the goals, preferences or ethical principles that their designers or users actually intended. An aligned system works toward those intended objectives, while a misaligned one ends up pursuing objectives nobody meant it to have.",
+]
+
+[[sections.rows]]
+cells = ["AI Safety"]
+[sections.rows.details]
+summary = "Definition"
+paragraphs = [
+  "AI safety is an interdisciplinary field focused on preventing accidents, misuse, or other harmful consequences arising from artificial intelligence (AI) systems. It encompasses AI alignment, which aims to ensure AI systems behave as intended, as well as monitoring AI systems for risks and enhancing their robustness.",
+]
+
+[[sections.rows]]
+cells = ["Effective Altruism"]
+[sections.rows.details]
+summary = "Definition"
+paragraphs = [
+  "Using evidence and reason to figure out how to benefit others as much as possible, and taking action on that basis.",
+]

@@ -88,7 +88,7 @@ plan (the user waived the plan-review pause).
   .ruff_cache/`). `./gate.sh --fast` → `ALL GREEN`. Commit.
 
 ### F2 — content model
-- [ ] Red, `tests/test_inline.py`: `test_plain_text_is_escaped`
+- [x] Red, `tests/test_inline.py`: `test_plain_text_is_escaped`
   (`<script>alert(1)</script> & "q"` → `&lt;script&gt;alert(1)&lt;/script&gt; &amp;
   &quot;q&quot;`) · `test_link_renders_anchor` · `test_bold` · `test_bold_link`
   (`**[T](https://e.org/)** · y` → `<strong><a href="https://e.org/">T</a></strong> · y`)
@@ -99,11 +99,11 @@ plan (the user waived the plan-review pause).
   `test_unclosed_bracket_stays_literal` · `test_rejects_empty_label` ·
   `test_adversarial_inputs_yield_only_allowed_tags` (parse output with `html.parser`;
   tags ⊆ {a, strong, br}; `a` has only `href`; no `on*` attribute) · `test_returns_safe_string`.
-- [ ] Red, `tests/test_content.py`: `test_real_content_loads` (10 sections) ·
+- [x] Red, `tests/test_content.py`: `test_real_content_loads` (10 sections) ·
   `test_section_order` · `test_every_row_width_matches_columns` · `test_width_mismatch_raises`
   · `test_duplicate_section_ids_raise` · `test_unknown_key_raises` ·
   `test_bad_section_id_raises` · `test_non_https_contact_raises` (each bad case is a tmp TOML).
-- [ ] Green: `homepage/content.py`. Links are stashed as `\x00n\x00` tokens before
+- [x] Green: `homepage/content.py`. Links are stashed as `\x00n\x00` tokens before
   escaping, so bold may wrap a link and a URL never meets the bold regex; `\x00` in input
   → `ValueError`. Write `content/site.toml` from `site/src/bio.md` plus the spec's order,
   intro, ask, contact and proof links. Gate fast → `ALL GREEN`. Commit.
