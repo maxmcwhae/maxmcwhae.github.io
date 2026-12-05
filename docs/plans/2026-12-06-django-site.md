@@ -32,7 +32,7 @@ plan (the user waived the plan-review pause).
    `test_inline.py` adversarial tests.
 3. A phone narrower than 400px → F5 `test_phone_layout_stacks_rows` (no horizontal
    overflow).
-4. A visitor with JavaScript off → F4 `test_expand_all_hidden_without_js`.
+4. A visitor with JavaScript off → F4 `test_expand_all_hidden_nojs`.
 5. A stale or wrong export reaching Pages (an unhashed asset, a missing 404, a wrong
    CNAME) → F7 freeze tests, with CI running the full gate before deploy.
 
@@ -126,14 +126,16 @@ reordered.
 
 ### F4–F5 — browser behaviour and layout (`tests/test_browser.py`, marker `browser`)
 - [ ] Red: `test_no_console_errors` (desktop + phone) · `test_expand_all_opens_and_closes`
-  · `test_label_follows_manual_toggles` (`expect(...).to_have_text`, never a one-off read)
-  · `test_expand_all_hidden_without_js` (context without JS: button hidden, a summary
+  · `test_expand_all_label_follows_manual_toggles` (`expect(...).to_have_text`, never a one-off read)
+  · `test_expand_all_hidden_nojs` (context without JS: button hidden, a summary
   click still opens its details) · `test_phone_layout_stacks_rows` (390px: `scrollWidth ≤
   innerWidth`; in every table the second cell's top ≥ the first cell's bottom − 1) ·
   `test_desktop_keeps_rows_and_aligns` (1100px: first-row cells share a top; the second
-  column's left x is equal across `cols-2` tables) · `test_screenshots` (4 PNGs in
+  column's left x is equal across `cols-2` tables) · `test_desktop_and_phone_screenshots` (4 PNGs in
   `artifacts/`, each > 10 kB) · `test_hashed_asset_served` (200) ·
   `test_404_page_renders_styled` (`--bg` custom property resolves).
+- [ ] Test names are selected by the `features.json` F4/F5 `-k` steps (checked with
+  `--collect-only`; renamed 2026-12-06 after the steps missed two tests).
 - [ ] Green: CSS/JS fixes until green; open the screenshots and look at them. Commit F4,
   then F5.
 
