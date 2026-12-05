@@ -122,7 +122,7 @@ th {
   font-weight: normal;
 }
 
-td:first-child {
+section td:first-child {
   font-family: var(--mono);
   font-size: 0.8rem;
   color: var(--muted);
@@ -188,7 +188,7 @@ footer.site a {
 }
 
 @media (min-width: 501px) {
-  td:first-child {
+  section td:first-child {
     white-space: nowrap;
   }
 }
@@ -200,16 +200,16 @@ footer.site a {
     font-size: 100%;
   }
 
-  table,
-  thead,
-  tbody,
-  tr,
-  th,
-  td {
+  section table,
+  section thead,
+  section tbody,
+  section tr,
+  section th,
+  section td {
     display: block;
   }
 
-  thead {
+  section thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -218,13 +218,93 @@ footer.site a {
     white-space: nowrap;
   }
 
-  tr {
+  section tr {
     padding: 0.5rem 0;
     border-bottom: 1px solid var(--rule);
   }
 
-  td {
+  section td {
     border-bottom: 0;
     padding: 0.1rem 0;
   }
+}
+
+/* Blog */
+.crumbs,
+.post-meta {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+#blog-link {
+  margin: 0 0 0.75rem;
+}
+
+.posts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.posts li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.posts li > a {
+  font-size: 1.05rem;
+}
+
+.posts .post-meta {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.posts p {
+  margin: 0.35rem 0 0;
+}
+
+article h2 {
+  margin-top: 2.25rem;
+}
+
+article h3,
+article h4 {
+  font-size: 1rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+article table {
+  display: block;
+  overflow-x: auto;
+}
+
+article pre {
+  overflow-x: auto;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+}
+
+article code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+
+article pre code {
+  overflow-wrap: normal;
+}
+
+article blockquote {
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--rule);
+  color: var(--muted);
+}
+
+article img {
+  max-width: 100%;
 }

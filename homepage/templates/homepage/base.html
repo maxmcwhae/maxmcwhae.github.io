@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}{{ site.person.name }}{% endblock %}</title>
-    <meta name="description" content="{{ site.person.description }}">
+    <meta name="description" content="{% block description %}{{ site.person.description }}{% endblock %}">
     <link rel="icon" type="image/svg+xml" href="{% static 'homepage/favicon.svg' %}">
     <link rel="stylesheet" href="{% static 'homepage/site.css' %}">
     <script src="{% static 'homepage/site.js' %}" defer></script>
@@ -15,6 +15,7 @@
     </main>
     <footer class="site" id="footer">
       <span>© {% now "Y" %} {{ site.person.name }}</span>
+      <a href="/blog/">blog</a>
       <a href="{{ site.person.github_url }}">github</a>
     </footer>
   </body>

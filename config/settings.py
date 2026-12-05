@@ -46,3 +46,4 @@ STORAGES = {
 
 SITE_CONTENT = BASE_DIR / "content" / "site.toml"
 PUBLIC_DIR = BASE_DIR / "public"
+WRITING_DIR = BASE_DIR / "writing"

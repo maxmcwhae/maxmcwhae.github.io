@@ -1,0 +1,13 @@
+{% extends "homepage/base.html" %}
+{% block title %}Blog — {{ site.person.name }}{% endblock %}
+{% block content %}
+      <p class="crumbs"><a href="/">{{ site.person.name }}</a></p>
+      <h1 id="blog-title">Blog</h1>
+      <ol class="posts" id="posts">
+{% for post in posts %}        <li>
+          <a href="{% url 'post' post.slug %}">{{ post.title }}</a>
+          <span class="post-meta"><time datetime="{{ post.date|date:'Y-m-d' }}">{{ post.date|date:"j M Y" }}</time>{% if post.series %} · {{ post.series }}{% endif %}</span>
+          <p>{{ post.description }}</p>
+        </li>
+{% endfor %}      </ol>
+{% endblock %}

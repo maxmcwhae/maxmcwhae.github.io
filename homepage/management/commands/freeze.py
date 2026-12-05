@@ -17,8 +17,18 @@ MARKER = ".freeze"
 PAGES = {"index.html": ("/", 200), "404.html": ("/__freeze-404-probe__/", 404)}
 
 
+def pages():
+    """Every file to write: the fixed pages, the blog index and one page per post."""
+    from homepage.blog import get_posts
+
+    yield from PAGES.items()
+    yield "blog/index.html", ("/blog/", 200)
+    for post in get_posts():
+        yield f"blog/{post.slug}/index.html", (f"/blog/{post.slug}/", 200)
+
+
 class Command(BaseCommand):
-    help = "Render the site to static files: index.html, 404.html, static/, public/."
+    help = "Render the site to static files: pages, blog posts, static/, public/."
 
     def add_arguments(self, parser):
         parser.add_argument("--out", default="_site", help="output directory (default: _site)")
@@ -30,18 +40,21 @@ class Command(BaseCommand):
 
         call_command("collectstatic", interactive=False, clear=True, verbosity=0)
         client = Client()
-        for filename, (url, status) in PAGES.items():
+        written = 0
+        for filename, (url, status) in pages():
             response = client.get(url)
             if response.status_code != status:
                 raise CommandError(f"GET {url} returned {response.status_code}, not {status}")
+            (target / filename).parent.mkdir(parents=True, exist_ok=True)
             (target / filename).write_bytes(response.content)
+            written += 1
 
         shutil.copytree(settings.STATIC_ROOT, target / "static")
         for item in sorted(Path(settings.PUBLIC_DIR).iterdir()):
             shutil.copy2(item, target / item.name)
         (target / MARKER).write_text("written by manage.py freeze; safe to replace\n")
         if options["verbosity"]:
-            self.stdout.write(f"froze {len(PAGES)} pages into {target}")
+            self.stdout.write(f"froze {written} pages into {target}")
 
     def _prepare(self, target: Path) -> Path:
         project = Path(settings.BASE_DIR).resolve()
