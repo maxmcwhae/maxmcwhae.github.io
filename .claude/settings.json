@@ -1,0 +1,27 @@
+{
+  "$comment": "the-third-attractor: merge into <project>/.claude/settings.json. Uses $HOME/.local/bin explicitly because hook shells may not have it on PATH. The PostToolUse hook nags when the 25-minute pulse is overdue; the SessionStart hook surfaces pulse state. The nag is a floor — task completion pulses immediately, hook or no hook.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/ta-pulse\" check"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/ta-pulse\" status"
+          }
+        ]
+      }
+    ]
+  }
+}

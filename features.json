@@ -1,0 +1,82 @@
+[
+  {
+    "id": "F1",
+    "description": "Django 5.2 project scaffold on uv-managed Python 3.14 with init.sh and gate.sh; no database, staticfiles + homepage apps only.",
+    "steps": [
+      "./init.sh  → last line: init: ok",
+      "uv run --frozen python -c \"import django, sys; print(django.get_version(), sys.version_info[:2])\"  → starts with 5.2. and ends (3, 14)",
+      "uv run --frozen python manage.py check  → System check identified no issues (0 silenced).",
+      "./gate.sh --fast  → last line: ALL GREEN"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F2",
+    "description": "content/site.toml holds all page text; homepage/content.py loads it into validated dataclasses; inline markup is escaped first and only https links are accepted.",
+    "steps": [
+      "uv run --frozen pytest -q tests/test_inline.py tests/test_content.py  → ends with 'passed', no 'failed'",
+      "uv run --frozen pytest -q tests/test_inline.py -k 'escape or rejects or adversarial'  → at least 4 passed (escaping, non-https and attribute-breaking links rejected, adversarial input yields only a/strong/br tags) — amended per criticisms-and-suggestions-20261206-0712.md S3",
+      "uv run --frozen pytest -q tests/test_content.py -k 'mismatch or duplicate'  → at least 2 passed (bad TOML raises ValueError)"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F3",
+    "description": "/ renders header (name, intro, ask + LinkedIn contact, expand-all) then the ten sections in the approved order, each a table from one partial with ARIA roles and cols-N class; 404 is styled.",
+    "steps": [
+      "uv run --frozen pytest -q tests/test_home.py  → ends with 'passed', no 'failed'",
+      "uv run --frozen pytest -q tests/test_home.py -k 'order'  → 1 passed",
+      "uv run --frozen pytest -q tests/test_home.py -k 'invalid_marker or htmx'  → 2 passed"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F4",
+    "description": "In a real browser: six disclosures, expand-all hidden without JS, opens/closes all, label follows manual toggles, no console errors.",
+    "steps": [
+      "uv run --frozen pytest -q -m browser tests/test_browser.py -k 'expand or console or nojs' --browser-channel chrome  → ends with 'passed', no 'failed'"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F5",
+    "description": "Phone (390px) stacks every table row with no horizontal overflow; desktop (1100px) keeps rows and aligns the second column of 2-column tables; screenshots saved.",
+    "steps": [
+      "uv run --frozen pytest -q -m browser tests/test_browser.py -k 'phone or desktop' --browser-channel chrome  → ends with 'passed', no 'failed'",
+      "ls artifacts/desktop-collapsed.png artifacts/desktop-expanded.png artifacts/phone-collapsed.png artifacts/phone-expanded.png  → all four listed"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F6",
+    "description": "Proof links from the spec table appear as anchors on their names; github.com/maxmcwhae present, mcawezome absent.",
+    "steps": [
+      "uv run --frozen pytest -q tests/test_home.py -k 'proof or github'  → at least 2 passed",
+      "uv run --frozen python manage.py freeze --out _site >/dev/null && grep -c -e 'pathfinder.kairos-project.org' -e 'easychair.org/cfp/AJCAI2025' -e 'aisum25.pages.dev' _site/index.html  → 3 or more",
+      "grep -c mcawezome _site/index.html  → 0"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F7",
+    "description": "manage.py freeze writes index.html, styled 404.html, hashed static files, CNAME and robots.txt, guards its output dir, refuses DEBUG; deploy workflow builds with uv, runs the fast gate, freezes and deploys to Pages.",
+    "steps": [
+      "uv run --frozen pytest -q tests/test_freeze.py  → ends with 'passed', no 'failed'",
+      "uv run --frozen python manage.py freeze --out _site && cat _site/CNAME  → maxmcwhae.com",
+      "ls _site/static/homepage/ | grep -E '^site\\.[0-9a-f]{12}\\.css$'  → one line",
+      "mkdir -p /tmp/ta-not-a-freeze && touch /tmp/ta-not-a-freeze/keep && uv run --frozen python manage.py freeze --out /tmp/ta-not-a-freeze; echo exit=$?  → CommandError message and exit=1; /tmp/ta-not-a-freeze/keep still exists",
+      "grep -E 'upload-pages-artifact@v5|deploy-pages@v5|setup-uv@v10|gate.sh --full' .github/workflows/deploy.yml | wc -l  → 4 (amended per criticisms-and-suggestions-20261206-0712.md S2: CI runs the full gate, browser tests included, before deploy)"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F8",
+    "description": "Astro site removed after parity; README describes the Django workflow; full gate green.",
+    "steps": [
+      "test ! -e site && echo gone  → gone",
+      "grep -c 'manage.py freeze' README.md  → 1 or more",
+      "./gate.sh --full  → last line: ALL GREEN"
+    ],
+    "passes": false
+  }
+]
