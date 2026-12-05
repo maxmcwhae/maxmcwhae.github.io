@@ -26,7 +26,7 @@
     "steps": [
       "uv run --frozen pytest -q tests/test_home.py  → ends with 'passed', no 'failed'",
       "uv run --frozen pytest -q tests/test_home.py -k 'order'  → 1 passed",
-      "uv run --frozen pytest -q tests/test_home.py -k 'invalid_marker or htmx'  → 2 passed"
+      "uv run --frozen pytest -q tests/test_home.py -k 'invalid_marker or htmx'  → 4 passed (each test runs for / and a 404; amended per NEXT_FINDINGS.md @ 2ffdc91)"
     ],
     "passes": false
   },
