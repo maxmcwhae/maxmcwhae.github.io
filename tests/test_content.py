@@ -10,6 +10,7 @@ from homepage.content import load_site
 ORDER = [
     "me",
     "community-builder",
+    "workshops",
     "pedigree",
     "conferences",
     "student",
@@ -47,7 +48,7 @@ def write(tmp_path, body, person=PERSON):
 
 
 def test_real_content_loads():
-    assert len(load_site(settings.SITE_CONTENT).sections) == 10
+    assert len(load_site(settings.SITE_CONTENT).sections) == 11
 
 
 def test_section_order():

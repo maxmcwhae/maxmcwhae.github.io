@@ -110,7 +110,7 @@ credentials, and know how to get in touch.
 ## Behaviour (acceptance criteria)
 
 - `/` renders, in order: the header (`#name`, `#intro`, `#ask` containing the `#contact`
-  link, `#expand-all`), then sections with ids `me, community-builder, pedigree,
+  link, `#expand-all`), then sections with ids `me, community-builder, workshops, pedigree,
   conferences, student, technical-skills, education, experience, links, key-terms`.
 - Every section is a `<table class="cols-N">` with `scope="col"` headers and explicit
   ARIA table roles, so semantics survive the phone layout's `display: block`.

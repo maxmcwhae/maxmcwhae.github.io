@@ -35,6 +35,18 @@ rows = [
 ]
 
 [[sections]]
+id = "workshops"
+title = "Workshops"
+columns = ["Workshop", "Detail"]
+rows = [
+  { cells = ["What", "Hands-on agentic engineering workshops in Perth, Western Australia"] },
+  { cells = ["For", "Software developers at any level, from first-time AI users to people already running coding agents"] },
+  { cells = ["You'll learn", "To hand real work to coding agents, give them the right context, and verify what they ship"] },
+  { cells = ["Tools", "Claude Code, Codex and other coding agents, in Python or TypeScript"] },
+  { cells = ["Interested?", "[Get in touch on LinkedIn](https://www.linkedin.com/in/max-mcwhae-1bb983102)"] },
+]
+
+[[sections]]
 id = "pedigree"
 title = "Pedigree"
 columns = ["Program", "Details"]

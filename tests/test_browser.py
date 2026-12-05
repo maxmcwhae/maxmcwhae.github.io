@@ -112,7 +112,7 @@ def test_desktop_keeps_rows_and_aligns(open_page):
         tops = [cell["top"] for cell in table["cells"]]
         assert max(tops) - min(tops) < 1, table["cls"]
     second_column_x = [t["cells"][1]["x"] for t in tables if t["cls"] == "cols-2"]
-    assert len(second_column_x) == 9
+    assert len(second_column_x) == 10
     assert max(second_column_x) - min(second_column_x) < 1, second_column_x
     assert horizontal_overflow(page) <= 0
 

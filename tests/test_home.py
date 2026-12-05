@@ -8,6 +8,7 @@ from htmltree import norm, parse
 ORDER = [
     "me",
     "community-builder",
+    "workshops",
     "pedigree",
     "conferences",
     "student",
