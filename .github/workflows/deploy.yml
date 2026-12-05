@@ -1,5 +1,9 @@
 name: Deploy to GitHub Pages
 
+# Builds the Django site's static export and deploys it. The full gate runs first:
+# lint, unit tests, `manage.py freeze --out _site`, then browser tests against that
+# exact _site/. Only a green gate uploads, and deploy needs the upload.
+
 on:
   push:
     branches: [main]
@@ -19,11 +23,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-      - name: Build with Astro
-        uses: withastro/action@v3
+        uses: actions/checkout@v7
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10
+      - name: Set up the project
+        run: ./init.sh
+      - name: Full gate (lint, tests, freeze to _site, browser tests on _site)
+        run: ./gate.sh --full
+      - name: Upload the export
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: ./site
+          path: _site
 
   deploy:
     needs: build
@@ -34,4 +44,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -75,6 +75,11 @@ plan (the user waived the plan-review pause).
 
 ## Tasks
 
+Execution order: F1, F2, F3, **F7**, F4, F5, F6, F8. This is a plan fix made
+2026-12-06 after F3: the F4/F5 browser fixtures serve the frozen export, so they need
+F7's `freeze` command first. `features.json` keeps its order, since items are never
+reordered.
+
 ### F1 — scaffold
 - [x] Install uv (`brew install uv`); `uv init --bare`, `uv python pin 3.14`,
   `uv add "django>=5.2,<5.3"`, `uv add --dev pytest pytest-django pytest-playwright ruff`.
@@ -137,14 +142,15 @@ plan (the user waived the plan-review pause).
   F6 steps from `features.json` against a fresh `_site`. Commit only if a fix was needed.
 
 ### F7 — freeze and deploy
-- [ ] Red, `tests/test_freeze.py`: `test_writes_expected_files` (index, 404, CNAME =
+- [x] Red, `tests/test_freeze.py`: `test_writes_expected_files` (index, 404, CNAME =
   `maxmcwhae.com`, robots, marker, hashed css) · `test_index_references_existing_hashed_css`
   · `test_no_unhashed_css_reference` · `test_404_html_is_styled` ·
   `test_refuses_non_freeze_dir` (sentinel file survives) · `test_refuses_debug` ·
   `test_refuses_repo_root` · `test_rerun_replaces_previous_freeze` (stale file gone).
-- [ ] Green: `freeze.py`, `public/`; rewrite `.github/workflows/deploy.yml` (checkout@v7,
+- [x] Green: `freeze.py`, `public/`; rewrite `.github/workflows/deploy.yml` (checkout@v7,
   setup-uv@v10, `./init.sh`, `./gate.sh --full`, upload-pages-artifact@v5 with `_site`,
-  deploy-pages@v5). Gate full → `ALL GREEN`. Commit.
+  deploy-pages@v5). Gate fast → `ALL GREEN` (full gate after F4/F5, per the execution
+  order above). Commit.
 
 ### F8 — retire Astro
 - [ ] `git rm -r site`; README rewritten for the Django workflow (`manage.py freeze`).
