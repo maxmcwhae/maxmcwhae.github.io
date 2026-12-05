@@ -1,6 +1,8 @@
 {% extends "homepage/base.html" %}
+{% load static %}
 {% block content %}
       <header id="top">
+        <img id="headshot" src="{% static 'homepage/max-mcwhae.jpg' %}" width="400" height="533" alt="Anime-style portrait of {{ site.person.name }}: curly brown hair, a full beard, pink t-shirt">
         <h1 id="name">{{ site.person.name }}</h1>
         <p id="intro">{{ site.person.intro }}</p>
         <p id="ask">{{ site.person.ask }} <a id="contact" href="{{ site.person.contact_url }}">{{ site.person.contact_text }}</a>.</p>

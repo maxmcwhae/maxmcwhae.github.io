@@ -70,6 +70,20 @@ button:focus-visible {
 }
 
 /* Header: who, what, and how to get in touch */
+#headshot {
+  float: right;
+  width: 9rem;
+  height: auto;
+  margin: 0 0 1rem 1.25rem;
+  border-radius: 6px;
+}
+
+#top::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
 #intro {
   font-size: 1.05rem;
   margin: 0 0 0.5rem;
@@ -198,6 +212,11 @@ footer.site a {
 @media (max-width: 500px) {
   html {
     font-size: 100%;
+  }
+
+  #headshot {
+    width: 6.5rem;
+    margin-left: 1rem;
   }
 
   section table,

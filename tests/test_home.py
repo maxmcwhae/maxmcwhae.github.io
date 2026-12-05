@@ -234,3 +234,10 @@ def test_404_styled(client):
     link = tree.by_id("home-link")
     assert link.attrs["href"] == "/"
     assert norm(link.text()) == "Back home"
+
+
+def test_headshot_near_top(tree):
+    img = tree.by_id("headshot")
+    assert img.has_ancestor(tree.by_id("top"))
+    assert re.fullmatch(r"/static/homepage/max-mcwhae\.[0-9a-f]{12}\.jpg", img.attrs["src"])
+    assert img.attrs["alt"].startswith("Anime-style portrait of Max McWhae")
