@@ -101,10 +101,86 @@ th {
   font-weight: normal;
 }
 
+/* Long URLs may break anywhere; labels only break between words. */
+td a {
+  overflow-wrap: anywhere;
+}
+
+/* Two-column tables share one label width, so their columns line up. */
+table:not(:has(th:nth-child(3))) th:first-child {
+  width: 15rem;
+}
+
+@media (max-width: 480px) {
+  table:not(:has(th:nth-child(3))) th:first-child {
+    width: 40%;
+  }
+}
+
 td:first-child {
   font-family: var(--mono);
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+@media (min-width: 481px) {
+  td:first-child {
+    white-space: nowrap;
+  }
+}
+
+/* Expandable definitions */
+details > summary {
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--link);
+}
+
+details[open] > summary {
+  margin-bottom: 0.35rem;
+}
+
+details p {
+  margin: 0 0 0.6rem;
+}
+
+details p:last-child {
+  margin-bottom: 0;
+}
+
+summary:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.controls {
+  margin: 0 0 0.5rem;
+}
+
+#expand-all {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0 0.3rem;
   white-space: nowrap;
 }
 

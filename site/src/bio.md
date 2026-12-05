@@ -1,14 +1,62 @@
-# Max McWhae
+## Key Terms
 
-I work on technical AI safety from Perth, Western Australia, and on making sure Perth has an AI safety community at all.
+| Term | Definition |
+| :--- | :--- |
+| AI Alignment | <details><summary>Definition</summary>AI alignment means getting AI systems to pursue the goals, preferences or ethical principles that their designers or users actually intended. An aligned system works toward those intended objectives, while a misaligned one ends up pursuing objectives nobody meant it to have.</details> |
+| AI Safety | <details><summary>Definition</summary>AI safety is an interdisciplinary field focused on preventing accidents, misuse, or other harmful consequences arising from artificial intelligence (AI) systems. It encompasses AI alignment, which aims to ensure AI systems behave as intended, as well as monitoring AI systems for risks and enhancing their robustness.</details> |
+| Effective Altruism | <details><summary>Definition</summary>Using evidence and reason to figure out how to benefit others as much as possible, and taking action on that basis.</details> |
 
-In 2026 I founded the Perth AI Safety Meetup, the city's first dedicated AI safety group, piloting sessions at UWA and Curtin with EA UWA. It is relaunching as a regular monthly series at UWA, cross-promoted with Perth’s machine learning community. Since 2025 I have also organised the Perth Astral Codex Ten Meetup.
+## Pedigree
 
-I've studied technical AI safety since 2022, focusing on empirical alignment and agentic AI research workflows. I completed BlueDot Impact's Technical AI Safety course, I'm working through the ARENA curriculum, and I'm studying mathematics at UWA. I've been writing code since 2002, and everything I build ships open, including the negative results.
+| Program | Details |
+| :--- | :--- |
+| Kairos Pathfinder | <details><summary>Details</summary>Pathfinder is a selective fellowship for students organizing technical AI safety university groups around the world.</details> |
+| BlueDot Impact | <details><summary>Details</summary><p><strong>Technical AI Safety</strong> · BlueDot Impact<br>An intensive, expert-led course on making AI aligned and controllable. It covered RLHF, interpretability, evals and red-teaming, AI control, and scalable oversight.</p><p><strong>Technical AI Safety Project Sprint</strong> · BlueDot Impact<br>A mentored 5-week sprint where I shipped an original safety research project: <a href="https://github.com/maxmcwhae">github.com/maxmcwhae</a>.</p></details> |
+| ARENA Curriculum <span class="badge">In progress</span> | <details><summary>Details</summary><p><strong>ARENA</strong> · Alignment Research Engineer Accelerator<br>A hands-on ML engineering curriculum for AI safety. I built and trained transformers from scratch, did mechanistic interpretability, applied RLHF, built LLM benchmarks and agent evals, and explored alignment science topics like emergent misalignment.</p></details> |
 
-Before AI safety, I studied mining engineering at Curtin, tutored high school mathematics, and worked in warehousing, logistics and retail.
+## Conferences Attended
 
-Open to collaboration, workshop facilitation, meetup speakers, and connecting with the Australian AI safety community.
+| Year | Event |
+| :--- | :--- |
+| 2026 | NeurIPS, Sydney |
+| 2026 | AI Safety Forum, Sydney |
+| 2023–2026 | EAGx Australasia, every year |
+| 2025 | AJCAI, Canberra |
+| 2024, 2025 | AI Safety Unconference |
+
+## Me
+
+| Field | Detail |
+| :--- | :--- |
+| Age | 33 |
+| Gender | Male (he/him) |
+| Role | Community Builder & Student |
+| University | University of Western Australia (UWA) |
+
+## Community Builder
+
+| Role | Organisation |
+| :--- | :--- |
+| Founder | AI Safety UWA |
+| Mentee | Kairos Pathfinder |
+| Executive team member | Effective Altruism UWA |
+| Founder and organiser (2026–) | Perth AI Safety Meetup |
+| Organiser (2025–) | Perth Astral Codex Ten Meetup |
+
+## Student
+
+| Subject | Detail |
+| :--- | :--- |
+| Mathematics | UWA |
+| ARENA Curriculum | Python, AI, AI Safety |
+| Chinese Mandarin | Language |
+
+## Technical Skills
+
+| Area | Detail |
+| :--- | :--- |
+| Software | I write software in Parseltongue (Python), train it with machine learning, and tell it what to do in English through LLMs and agents. |
+| Code | [github.com/maxmcwhae](https://github.com/maxmcwhae) |
 
 ## Education
 
@@ -19,18 +67,6 @@ Open to collaboration, workshop facilitation, meetup speakers, and connecting wi
 | 2022 | Certificate IV in IT (Advanced Programming) | North Metropolitan TAFE |
 | 2012–2016 | BEng Mining Engineering | Curtin University |
 
-## AI Safety & Community
-
-| Year | Activity |
-| :--- | :--- |
-| 2026– | Founder and organiser, Perth AI Safety Meetup |
-| 2026 | Technical AI Safety course, BlueDot Impact |
-| 2026 | AI Safety Forum, Sydney |
-| 2025– | Organiser, Perth Astral Codex Ten Meetup |
-| 2025 | AJCAI, Canberra |
-| 2023– | Regular participant, Australian EAGx & AI safety conferences |
-| 2022– | Self-directed technical AI safety study, including the ARENA curriculum |
-
 ## Experience
 
 | Years | Role |
@@ -40,8 +76,10 @@ Open to collaboration, workshop facilitation, meetup speakers, and connecting wi
 
 ## Links
 
-- [maxmcwhae.com](https://maxmcwhae.com/)
-- [LinkedIn](https://www.linkedin.com/in/max-mcwhae-1bb983102)
-- [GitHub](https://github.com/mcawezome)
-- [Perth AI Safety Meetup](https://www.meetup.com/perth-ai-safety-meetup/)
-- [Perth ACX Meetup](https://www.meetup.com/perth-astral-codex-ten-meetup/)
+| Site | Link |
+| :--- | :--- |
+| LinkedIn | [linkedin.com/in/max-mcwhae-1bb983102](https://www.linkedin.com/in/max-mcwhae-1bb983102) |
+| GitHub | [github.com/maxmcwhae](https://github.com/maxmcwhae) |
+| Perth AI Safety Meetup | [meetup.com/perth-ai-safety-meetup](https://www.meetup.com/perth-ai-safety-meetup/) |
+| Perth ACX Meetup | [meetup.com/perth-astral-codex-ten-meetup](https://www.meetup.com/perth-astral-codex-ten-meetup/) |
+| Website | [maxmcwhae.com](https://maxmcwhae.com/) |
